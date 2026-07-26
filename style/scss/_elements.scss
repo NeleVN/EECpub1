@@ -1,0 +1,40 @@
+//EDIT ELEMENTS
+* {
+  box-sizing: border-box;
+  margin: 0;
+  // color: $main-txt;
+  padding: 0;
+}
+
+.itemPrice {
+  text-align: right;
+
+  &::after {
+    content: " 🪙";
+  }
+}
+
+.itemAmount {
+  width: 4.5rem;
+}
+
+.itemPrev,
+.itemLimit {
+  text-align: center;
+}
+
+#backToTop {
+  position: fixed;
+  /* Keeps it in the same place while scrolling */
+  bottom: 20px;
+  /* Distance from the bottom of the screen */
+  right: 20px;
+  /* Distance from the right of the screen */
+  width: 50px;
+  height: 50px;
+  font-size: 24px;
+  display: none;
+  /* Hidden until user scrolls down */
+  z-index: 1050;
+  /* Above Bootstrap accordions/cards */
+}

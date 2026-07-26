@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- WEBSITE TITLE + ICON -->
+    <title>EEC Automated Ordering</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+    <!-- bootstrap css + icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- custom css -->
+    <link rel="stylesheet" href="style/css/styles.css">
+</head>
+
+<body>
+    <main class="o-main">
+
+        <h1 class="c-logo text-center">EEC Automated Ordering</h1>
+        <p class="text-center">made by Circe Belacqua -- product data displayed on the website is manually copied from
+            the <a href="https://keizaal.com/en">Keizaal Online</a> Public 1 EEC charter.</p>
+            <p class="text-center">currently this is functionality over looks</p>
+        <hr>
+        <div class="container">
+
+            <div class="accordion js-input" id="accordionExample">
+
+                <!-- ALL THE ACCORDIONS GET GENERATED IN HERE -->
+
+            </div>
+            <br>
+            <div class="btn-group" role="group" aria-label="Basic mixed styles example">
+                <button type="button" class="btn btn-danger">RESTART ORDER</button>
+                <!-- Button trigger modal -->
+                <button type="button" class="btn btn-warning" data-bs-toggle="modal"
+                    data-bs-target="#exampleModalToggle">
+                    FINALIZE ORDER
+                </button>
+            </div>
+
+
+            <!-- Modal 1-->
+            <div class="modal fade" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel"
+                tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered">
+
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="staticBackdropLabel">Finalizing order...</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <!-- EVERYTHING IN HERE IS MODAL BODY -->
+                            <form class="row g-3 needs-validation">
+                                <div class="input-group flex-nowrap">
+                                    <span class="input-group-text" id="addon-wrapping">Customer:</span>
+                                    <input type="text" id="customerName" class="form-control"
+                                        placeholder="name of the customer" aria-label="customer"
+                                        aria-describedby="addon-wrapping" required value="Herb Pipes">
+                                </div>
+                                <div class="input-group flex-nowrap">
+                                    <span class="input-group-text" id="addon-wrapping">License:</span>
+                                    <input type="text" id="licenseName" class="form-control" placeholder="license"
+                                        aria-label="license" aria-describedby="addon-wrapping" required value="EM-01">
+                                </div>
+
+                                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                    Tier I Merchant Protection: 1,250 septims per order<br><br>
+                                    Tier II Imperial Chartered Shipment (only available to nobles, government officials,
+                                    and
+                                    the wealthiest of merchants): 2,500 septims per order<br><br>
+                                    Tier III Imperial Priority Contract (extremely rare): 50 morbillion septims (not
+                                    offered
+                                    at this time)
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <label class="input-group-text" for="inputGroupSelect01">Protection Plan:</label>
+                                    <select class="form-select protectionPlans" id="inputGroupSelect01" required>
+                                        <option value="0" selected>no protection</option>
+                                        <option value="1250">tier I</option>
+                                        <option value="2500">tier II</option>
+                                        <option value="69420" disabled>tier III</option>
+                                    </select>
+                                </div>
+
+                                <button type="button" type="submit" class="btn btn-success"
+                                    data-bs-target="#exampleModalToggle2" data-bs-toggle="modal"
+                                    onclick="generateReceipt()">generate
+                                    receipt</button>
+                            </form>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!-- MODAL2 -->
+            <div class="modal fade" id="exampleModalToggle2" aria-hidden="true"
+                aria-labelledby="exampleModalToggleLabel2" tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-body">
+
+                            <!-- here's the receipt thatll be filled in -->
+                            <div class="generatedReceipt">
+                                <p id="receiptOutput"></p>
+                            </div>
+                            <button onclick="copyToClipboard()" class="btn btn-outline-secondary" type="button"
+                                id="button-addon2">copy text
+                            </button>
+                            <button class="btn btn-primary" data-bs-target="#exampleModalToggle"
+                                data-bs-toggle="modal">done</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+            <!-- Back to top button -->
+            <button id="backToTop" class="btn btn-primary rounded-circle">
+                ↑
+            </button>
+
+        </div>
+    </main>
+
+    <footer>
+
+    </footer>
+    <!-- bootstrap js -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+        integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+        crossorigin="anonymous"></script>
+    <!-- custom js -->
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

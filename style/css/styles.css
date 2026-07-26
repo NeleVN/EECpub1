@@ -1,0 +1,40 @@
+@charset "UTF-8";
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap");
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.itemPrice {
+  text-align: right;
+}
+.itemPrice::after {
+  content: " 🪙";
+}
+
+.itemAmount {
+  width: 4.5rem;
+}
+
+.itemPrev,
+.itemLimit {
+  text-align: center;
+}
+
+#backToTop {
+  position: fixed;
+  /* Keeps it in the same place while scrolling */
+  bottom: 20px;
+  /* Distance from the bottom of the screen */
+  right: 20px;
+  /* Distance from the right of the screen */
+  width: 50px;
+  height: 50px;
+  font-size: 24px;
+  display: none;
+  /* Hidden until user scrolls down */
+  z-index: 1050;
+  /* Above Bootstrap accordions/cards */
+}/*# sourceMappingURL=styles.css.map */
