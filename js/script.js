@@ -35,6 +35,9 @@ function scrollToTop() {
 
   });
 }
+function reloadPage() {
+  location.reload();
+}
 
 function generateReceipt() {
   //get all required data
