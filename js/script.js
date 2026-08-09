@@ -65,7 +65,7 @@ function generateReceipt() {
   const taxAmount = Math.ceil((cartItemsSum/100)*taxValue);
   const total = cartItemsSum + taxAmount + getPlan;
 
-  cartText += `\n<br>SUBTOTAL: ${cartItemsSum}\n<br>TAX (${taxValue}%): ${taxAmount}\n<br>Protection Plan: ${getPlan}\n<br>-----------------------\n<br>TOTAL: ${total}    ┅    PROTECTION PLAN: ${getPlan}`;
+  cartText += `\n<br>SUBTOTAL: ${cartItemsSum}\n<br>TAX (${taxValue}%): ${taxAmount}\n<br>-----------------------\n<br>TOTAL: ${total}    ┅    PROTECTION PLAN: ${getPlan}`;
 
   //replace value output with data
   const receiptTextfield = document.getElementById("receiptOutput");
